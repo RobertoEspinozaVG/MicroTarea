@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-productos-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-productos
+  template:
+    metadata:
+      labels:
+        app: ms-productos
+    spec:
+      containers:
+        - name: ms-productos
+          image: robertoespinoza/ms-productos:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 9091
+          env:
+            - name: SERVER_PORT
+              value: "9091"
+            - name: SPRING_R2DBC_POOL_VALIDATION_QUERY
+              value: "SELECT 1"
+            - name: SPRING_R2DBC_POOL_MAX_IDLE_TIME
+              value: "30000"
+            - name: SPRING_R2DBC_POOL_MAX_LIFE_TIME
+              value: "60000"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-productos-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: ms-productos
+  ports:
+    - protocol: TCP
+      port: 9091
+      targetPort: 9091

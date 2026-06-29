@@ -8,6 +8,8 @@ import pe.edu.vallegrande.msproductos.domain.model.Producto;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/productos")
 @RequiredArgsConstructor
@@ -16,8 +18,8 @@ public class ProductoRest {
     private final IProductoServicePort servicePort;
 
     @GetMapping
-    public Flux<Producto> findAll() {
-        return servicePort.findAll();
+    public Mono<List<Producto>> findAll() {
+        return servicePort.findAll().collectList();
     }
 
     @GetMapping("/{id}")

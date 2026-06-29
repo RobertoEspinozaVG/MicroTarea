@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS productos (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    price DOUBLE PRECISION,
+    stock INTEGER,
+    active BOOLEAN
+);
